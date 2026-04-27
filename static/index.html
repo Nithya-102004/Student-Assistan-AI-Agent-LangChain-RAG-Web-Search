@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Assistant AI Agent</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // Auth guard — redirect to login if no valid token
+        (async () => {
+            const token = localStorage.getItem('auth_token') || sessionStorage.getItem('auth_token');
+            if (!token) { window.location.replace('/static/login.html'); return; }
+            try {
+                const res = await fetch('/verify', { headers: { 'Authorization': 'Bearer ' + token } });
+                if (!res.ok) throw new Error('invalid');
+                // Show logged-in username in sidebar
+                const data = await res.json();
+                document.addEventListener('DOMContentLoaded', () => {
+                    const el = document.getElementById('user-name-display');
+                    if (el) el.textContent = data.username.charAt(0).toUpperCase() + data.username.slice(1);
+                });
+            } catch { window.location.replace('/static/login.html'); }
+        })();
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <span>Student Assistant AI Agent</span>
+            </div>
+            <div class="new-chat">
+                <button id="new-chat-btn"><i class="fas fa-plus"></i> New Chat</button>
+            </div>
+            <div class="history">
+                <h3>Recent Chats</h3>
+                <ul id="history-list">
+                    <!-- History items will be injected here -->
+                </ul>
+            </div>
+            <div class="capabilities">
+                <h3>Capabilities</h3>
+                <ul>
+                    <li><i class="fas fa-file-alt"></i> Document RAG</li>
+                    <li><i class="fas fa-globe"></i> Live Web Search</li>
+                    <li><i class="fas fa-brain"></i> Intelligent Routing</li>
+                </ul>
+            </div>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <p class="user-name" id="user-name-display">User</p>
+                    <p class="status">Online</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-info">
+                    <h1 id="chat-header-title">Student Assistant AI Agent</h1>
+                    <p>Document Intelligence & Web Search</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+                    <button class="icon-btn"><i class="fas fa-cog"></i></button>
+                </div>
+            </header>
+
+            <div class="messages-container" id="chat-messages">
+                <div class="message assistant">
+                    <div class="message-content">
+                        Hello! I am your Student Assistant AI Agent. I can help you with information from your uploaded documents or search the web for the latest insights. How can I assist you today?
+                    </div>
+                    <span class="timestamp">Just now</span>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                <span></span><span></span><span></span>
+            </div>
+
+            <footer class="chat-input-container">
+                <div class="input-wrapper">
+                    <input type="file" id="file-upload" style="display: none;" accept=".pdf,.docx,.pptx">
+                    <button id="attach-btn" class="icon-btn" title="Upload Documents">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <textarea id="user-input" placeholder="Ask me anything..." rows="1"></textarea>
+                    <button id="send-btn" class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

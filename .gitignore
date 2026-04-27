@@ -1,0 +1,19 @@
+# Virtual Environment
+venv/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Project specific temporary files
+project_analysis.md.resolved
+test_ollama.py
+test_pdf_extraction.py
+streamlit_app.py
+
+# IDEs and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

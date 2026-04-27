@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — Student Assistant AI Agent</title>
+    <meta name="description" content="Sign in to access Student Assistant AI Agent — Document Intelligence & Web Search.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <!-- Animated background orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="login-wrapper">
+
+        <!-- Left panel — branding -->
+        <div class="brand-panel">
+            <div class="brand-content">
+                <div class="brand-logo">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h1 class="brand-title">Student Assistant AI Agent</h1>
+                <p class="brand-tagline">Your intelligent assistant for document analysis and live web search.</p>
+
+                <ul class="feature-list">
+                    <li><i class="fas fa-file-alt"></i> Document RAG — ask questions about your files</li>
+                    <li><i class="fas fa-globe"></i> Live Web Search — real-time information retrieval</li>
+                    <li><i class="fas fa-brain"></i> Intelligent Routing — context-aware responses</li>
+                    <li><i class="fas fa-history"></i> Chat History — pick up right where you left off</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right panel — login form -->
+        <div class="form-panel">
+            <div class="form-card">
+
+                <div class="form-header">
+                    <div class="form-logo"><i class="fas fa-robot"></i></div>
+                    <h2>Welcome back</h2>
+                    <p>Sign in to your account</p>
+                </div>
+
+                <!-- Error banner -->
+                <div class="error-banner" id="error-banner">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="error-msg">Invalid username or password.</span>
+                </div>
+
+                <form id="login-form" novalidate>
+
+                    <!-- Username -->
+                    <div class="field-group" id="username-group">
+                        <label for="username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user field-icon"></i>
+                            <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                placeholder="Enter your username"
+                                autocomplete="username"
+                                spellcheck="false"
+                            >
+                        </div>
+                        <span class="field-error" id="username-error">Username is required.</span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="field-group" id="password-group">
+                        <div class="password-label-row">
+                            <label for="password">Password</label>
+                            <a href="#" class="forgot-link" id="forgot-link" tabindex="-1">Forgot password?</a>
+                        </div>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock field-icon"></i>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                            >
+                            <button type="button" id="toggle-password" class="show-btn" tabindex="-1" aria-label="Toggle password visibility">
+                                Show
+                            </button>
+                        </div>
+                        <span class="field-error" id="password-error">Password is required.</span>
+                    </div>
+
+                    <!-- Keep me logged in -->
+                    <div class="keep-logged-row">
+                        <label class="checkbox-label" for="keep-logged-in">
+                            <input type="checkbox" id="keep-logged-in" checked>
+                            <span class="custom-checkbox"><i class="fas fa-check"></i></span>
+                            Keep me logged in
+                        </label>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="sign-in-btn" id="sign-in-btn">
+                        <span class="btn-text">Sign In</span>
+                        <span class="btn-spinner" id="btn-spinner"><i class="fas fa-circle-notch fa-spin"></i></span>
+                    </button>
+
+                </form>
+
+                <div class="form-footer">
+                    <p>New to Student Assistant AI Agent? <a href="#" class="join-link">Request Access</a></p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
