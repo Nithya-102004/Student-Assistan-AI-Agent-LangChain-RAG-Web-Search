@@ -102,7 +102,7 @@ Student Assistant AI Agent/
 │   ├── agent.py                # Agent orchestration
 │   ├── llm.py                  # LLM configuration
 │   ├── main.py                 # Core logic entry
-│   ├── prompts.py              # System & Chat prompts
+│   └── prompts.py              # System & Chat prompts
 │   
 ├── data/                       # Knowledge base (Uploaded documents)
 ├── history/                    # Persistent chat storage (JSON files)
