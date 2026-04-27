@@ -94,7 +94,6 @@ Once the server is running:
 
 ## 📂 Project Structure
 
-
 Student Assistant AI Agent/
 ├── app/                        # Core AI Logic
 │   ├── tools/                  # Custom agent tools
